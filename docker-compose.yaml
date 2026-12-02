@@ -1,0 +1,14 @@
+services:
+  homelabdns:
+    build: .
+    command: ["-address", "0.0.0.0", "-config", "/config/records.yaml"]
+    ports:
+      - "8090:8090/udp"
+    volumes:
+      - type: bind
+        source: ${HOMELABDNS_CONFIG:-./records.example.yaml}
+        target: /config/records.yaml
+        read_only: true
+        bind:
+          create_host_path: false
+    restart: unless-stopped

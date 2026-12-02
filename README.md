@@ -11,6 +11,23 @@ addresses, then run:
 go run ./cmd/server
 ```
 
+Or run it with Docker Compose:
+
+```sh
+docker compose up -d --build
+```
+
+Compose uses `records.example.yaml` by default. To use your own configuration,
+set `HOMELABDNS_CONFIG` to its host path:
+
+```powershell
+$env:HOMELABDNS_CONFIG = "C:\path\to\records.yaml"
+docker compose up -d --build
+```
+
+The selected file is mounted read-only into the container, and UDP port 8090 is
+exposed.
+
 Configuration is read at startup. A record may contain one address or a list of
 IPv4 and IPv6 addresses. Use named fields for CNAME and TXT records:
 
