@@ -1,0 +1,15 @@
+ttl: 300
+
+records:
+  router.home: 192.168.1.1
+  nas.home:
+    - 192.168.1.10
+    - fd12:3456:789a::10
+  dashboard.home: 192.168.1.20
+  files.home:
+    cname: nas.home
+    ttl: 30
+  service-info.home:
+    txt:
+      - "environment=home-lab"
+      - "owner=me"
